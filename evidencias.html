@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo × Oferta Ideal — Mapa de Evidências</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1ECE0; --bg2:#EAE3D3;
+    --ink:#211E18; --ink-soft:#544E42;
+    --paper:#FBF8F1; --line:rgba(33,30,24,.14);
+    --green:#1E3A30; --green2:#2E5B4F;
+    --gold:#A9731A; --gold-soft:#C79A45;
+    --c-forte:#2E5B4F; --c-diag:#3F6184; --c-qual:#A9731A; --c-atencao:#B0492E; --c-exec:#5B6E2E;
+    --shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -28px rgba(33,30,24,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Spline Sans",system-ui,sans-serif; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(120% 80% at 85% -10%, rgba(167,115,26,.10), transparent 55%),
+      radial-gradient(90% 70% at -10% 0%, rgba(46,91,79,.10), transparent 50%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+
+  /* ---------- header ---------- */
+  header{padding:64px 0 34px;border-bottom:1.5px solid var(--line)}
+  .eyebrow{font:600 12px/1 "Spline Sans Mono",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(34px,5.4vw,62px);line-height:1.02;letter-spacing:-.015em;margin:18px 0 0;max-width:16ch}
+  h1 em{font-style:italic;color:var(--green2)}
+  .lede{margin:22px 0 0;max-width:60ch;font-size:clamp(16px,1.7vw,19px);color:var(--ink-soft)}
+  .thesis{margin-top:30px;padding:20px 24px;background:var(--green);color:#F3EFE4;border-radius:3px;max-width:78ch;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .thesis::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold-soft)}
+  .thesis b{color:#F8E6BE}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font:500 13px/1.4 "Spline Sans Mono",monospace;color:var(--ink-soft)}
+  .meta-row span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+  /* ---------- legend / filter ---------- */
+  .controls{position:sticky;top:0;z-index:20;background:rgba(241,236,224,.86);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:8px}
+  .controls .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .controls .lbl{font:600 11px/1 "Spline Sans Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
+  .chip{cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);
+    font:600 12.5px/1 "Spline Sans",sans-serif;padding:8px 13px;border-radius:100px;display:inline-flex;align-items:center;gap:7px;transition:.18s}
+  .chip .sw{width:9px;height:9px;border-radius:50%}
+  .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  .chip:hover{transform:translateY(-1px)}
+
+  /* ---------- sections ---------- */
+  section{padding:46px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{font-family:"Fraunces",serif;font-style:italic;font-size:30px;color:var(--gold)}
+  .sec-head h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(23px,3vw,32px);letter-spacing:-.01em;margin:0}
+  .sec-desc{color:var(--ink-soft);max-width:66ch;margin:0 0 26px;font-size:15.5px}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:22px 22px 20px;
+    box-shadow:var(--shadow);position:relative;border-left:4px solid var(--accent,var(--green2));
+    display:flex;flex-direction:column;opacity:0;transform:translateY(10px);animation:rise .5s forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .tag{font:600 10.5px/1 "Spline Sans Mono",monospace;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 8px;border-radius:3px;background:var(--bg2);color:var(--ink-soft)}
+  .tag.force{color:#fff;background:var(--accent)}
+  .card h3{font-family:"Fraunces",serif;font-weight:600;font-size:20px;line-height:1.14;margin:0 0 9px;letter-spacing:-.01em}
+  .card .sum{font-size:14.5px;color:var(--ink-soft);margin:0 0 14px}
+  .card ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:7px}
+  .card li{font-size:13.5px;padding-left:16px;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .card li b{font-family:"Spline Sans Mono",monospace;font-weight:600;color:var(--ink)}
+  .card .foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .src{font:500 11.5px/1.3 "Spline Sans Mono",monospace;color:var(--ink-soft)}
+  .go{font:600 12.5px/1 "Spline Sans",sans-serif;color:var(--green2);text-decoration:none;white-space:nowrap;border-bottom:1.5px solid var(--gold-soft);padding-bottom:2px;transition:.15s}
+  .go:hover{color:var(--gold);border-color:var(--gold)}
+  .go.none{color:var(--ink-soft);border:none;opacity:.7;cursor:default}
+
+  footer{margin-top:54px;padding:34px 0 70px;border-top:1.5px solid var(--line);color:var(--ink-soft);font-size:13.5px}
+  footer b{color:var(--ink)}
+  .hidden{display:none!important}
+  @media (max-width:560px){header{padding:40px 0 26px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Oferta Ideal · Gestão de Catálogo · Centauro</div>
+    <h1>Mapa de evidências: <em>conteúdo de catálogo</em> como alavanca de oferta</h1>
+    <p class="lede">Consolidação visual de todas as fontes de insight e análises levantadas até aqui — para absorção rápida, com link para aprofundamento. Cada card resume uma fonte: o que é, os números que importam e o quanto sustenta a tese.</p>
+    <div class="thesis">
+      Catálogo é um critério da Oferta Ideal: atua <b>antes da venda</b> (disponibilidade e encontrabilidade) e <b>na venda</b> (decisão e devolução). O <b>Assistente de Vendas</b> é o sensor que revela onde o dado falha; a <b>Fábrica de Conteúdo</b> é a captura — condicional e validada por teste, não automática.
+    </div>
+    <div class="meta-row">
+      <span><i class="dot"></i>19 fontes mapeadas</span>
+      <span><i class="dot"></i>5 grupos de evidência</span>
+      <span><i class="dot"></i>Atualizado em 26/mai/2026</span>
+      <span><i class="dot"></i>Responsável: Átila R. de Oliveira</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <span class="lbl">Filtrar por força</span>
+    <button class="chip" data-f="all" aria-pressed="true">Tudo</button>
+    <button class="chip" data-f="forte" aria-pressed="false"><i class="sw" style="background:var(--c-forte)"></i>Forte</button>
+    <button class="chip" data-f="diagnostico" aria-pressed="false"><i class="sw" style="background:var(--c-diag)"></i>Diagnóstico</button>
+    <button class="chip" data-f="qualitativo" aria-pressed="false"><i class="sw" style="background:var(--c-qual)"></i>Voz do cliente</button>
+    <button class="chip" data-f="atencao" aria-pressed="false"><i class="sw" style="background:var(--c-atencao)"></i>Atenção / contrária</button>
+    <button class="chip" data-f="execucao" aria-pressed="false"><i class="sw" style="background:var(--c-exec)"></i>Execução</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- GROUP A -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Assistente de Vendas — o sensor de demanda</h2></div>
+    <p class="sec-desc">O agente conversacional interno (Team AI Labs) registra a intenção real do cliente e falha exatamente onde o atributo decisivo está ausente ou não-indexado. É a fonte de diagnóstico mais barata e concreta para priorizar catálogo.</p>
+    <div class="grid">
+
+      <article class="card" data-force="diagnostico" style="--accent:var(--c-diag)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Diagnóstico</span></div>
+        <h3>Especificação Funcional e Arquitetural</h3>
+        <p class="sum">Como o agente funciona ponta a ponta. A recomendação tem como teto a qualidade do dado de catálogo.</p>
+        <ul>
+          <li>Pipeline: catálogo <b>Bifrost</b> → busca <b>Yantar</b> → agente de vendas</li>
+          <li>Regras parametrizáveis: nível→linha, tabela infantil idade×tamanho</li>
+          <li>Estoque/retirada em loja declarados <b>fora de escopo</b></li>
+        </ul>
+        <div class="foot"><span class="src">TAL · pág. 570916962</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/TAL/pages/570916962">abrir →</a></div>
+      </article>
+
+      <article class="card" data-force="forte" style="--accent:var(--c-forte)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Forte</span></div>
+        <h3>Análise Quantitativa &amp; Conversão</h3>
+        <p class="sum">Funil do agente (01/nov→12/mar). Mede se conversar com o agente aumenta a chance de compra.</p>
+        <ul>
+          <li><b>1.999</b> sessões · <b>1.847</b> usuários únicos</li>
+          <li>Conversão pós-interação <b>21,2%</b>; modelo exato recomendado só <b>3,3%</b></li>
+          <li>Mensagens não resolvidas: <b>1,1%</b></li>
+        </ul>
+        <div class="foot"><span class="src">TAL · pág. 878936065</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/TAL/pages/878936065">abrir →</a></div>
+      </article>
+
+      <article class="card" data-force="forte" style="--accent:var(--c-forte)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Forte</span></div>
+        <h3>Análise Qualitativa &amp; Funil de mensagens</h3>
+        <p class="sum">O que o cliente declara e onde abandona — o melhor mapa de quais atributos importam, por frequência real.</p>
+        <ul>
+          <li>Coleta: tipo de campo <b>77,9%</b> · tamanho <b>78,6%</b> · marca <b>19,9%</b> · cor <b>7,1%</b></li>
+          <li>Alinhamento de modalidade <b>97,3%</b>; frustração só <b>0,4%</b></li>
+          <li>Ponto ideal de engajamento: <b>3 turnos</b> (81,5% de intenção)</li>
+        </ul>
+        <div class="foot"><span class="src">TAL · pág. 920059905</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/TAL/pages/920059905">abrir →</a></div>
+      </article>
+
+      <article class="card" data-force="diagnostico" style="--accent:var(--c-diag)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Diagnóstico</span></div>
+        <h3>Falhas, loops e bloqueios (BF 2025 + Primeiras impressões)</h3>
+        <p class="sum">Onde o agente trava: loops de busca, falha no checkout e GuardRails bloqueando intenções legítimas.</p>
+        <ul>
+          <li>Padrões de busca: preço-teto, cor, nível, "leve/amortecimento/cravo"</li>
+          <li>GuardRail bloqueou "barata", "presente", confirmação "sim"</li>
+          <li>"sem cadarço" / "pés largos" sem filtro correspondente</li>
+        </ul>
+        <div class="foot"><span class="src">TAL · 536510546 + 474087450</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/TAL/pages/474087450">abrir →</a></div>
+      </article>
+
+      <article class="card" data-force="diagnostico" style="--accent:var(--c-diag)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Diagnóstico</span></div>
+        <h3>Relatório Semanas 1–2 (análise de sessões)</h3>
+        <p class="sum">Avaliação sessão a sessão. Confirma a limitação de busca por características detalhadas — lacuna de catálogo.</p>
+        <ul>
+          <li>Pontos fortes: extração de campo/tamanho/nível/marca</li>
+          <li>Falha: não traduz "sem cadarço", "pés largos" em filtro</li>
+          <li>Recomenda integrar APIs com características técnicas</li>
+        </ul>
+        <div class="foot"><span class="src">TAL · pág. 506298374</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/TAL/pages/506298374">abrir →</a></div>
+      </article>
+
+      <article class="card" data-force="diagnostico" style="--accent:var(--c-diag)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Diagnóstico</span></div>
+        <h3>Adoção &amp; comportamento (Dez · Omni · Looker · WhatsApp)</h3>
+        <p class="sum">Evolução de uso (100% da base), compras omni após interação, dashboard de acompanhamento e discovery de canal.</p>
+        <ul>
+          <li>Dez/25: liberado para 100% da base logada do app</li>
+          <li>Sem diferença clara de conversão entre 50% e 100% da base</li>
+          <li>Dashboard Looker + tabela BigQuery <b>user-events</b></li>
+        </ul>
+        <div class="foot"><span class="src">TAL · 618364939 · 486670635 · 559480843 · 719618077</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/TAL/pages/559480843">abrir →</a></div>
+      </article>
+
+      <article class="card" data-force="atencao" style="--accent:var(--c-atencao)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Atenção</span></div>
+        <h3>Pesquisas de Mercado — WhatsApp &amp; MVP</h3>
+        <p class="sum">Oportunidade de canal conversacional e fluxos MVP. <b>Gerada via Perplexity</b> — usar como hipótese, não como dado primário.</p>
+        <ul>
+          <li>Benchmarks externos (conversão "6×", "+46% ROAS") sem fonte primária</li>
+          <li>Útil para fluxos de conversa Corrida/Futebol</li>
+          <li>Não ancorar business case nesses números</li>
+        </ul>
+        <div class="foot"><span class="src">TAL · pág. 949813298</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/TAL/pages/949813298">abrir →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- GROUP B -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Diagnóstico de Catálogo — a lacuna</h2></div>
+    <p class="sec-desc">A medição direta de onde o dado está vazio, duplicado ou preso em texto livre — e a prova de que dá para preencher. Aqui mora o "tamanho do buraco".</p>
+    <div class="grid">
+
+      <article class="card" data-force="diagnostico" style="--accent:var(--c-diag)">
+        <div class="tags"><span class="tag">Planilha</span><span class="tag force">Diagnóstico</span></div>
+        <h3>Completude por atributo &amp; categoria</h3>
+        <p class="sum">Preenchimento real dos atributos por grupo, ponderado por modelos com venda desde jan/24. Cruza com a demanda do agente.</p>
+        <ul>
+          <li>Chuteiras (1.143): modalidade <b>0,7%</b>, amortecimento <b>0%</b>, trava <b>33–57%</b></li>
+          <li>Corrida (1.922) bem melhor: cabedal/solado/entressola <b>~95%</b></li>
+          <li>Acessórios &amp; Vestuário: estruturado <b>&lt;20%</b>, info presa no texto vendedor</li>
+        </ul>
+        <div class="foot"><span class="src">arquivo · base platform_model</span><span class="go none">interno</span></div>
+      </article>
+
+      <article class="card" data-force="diagnostico" style="--accent:var(--c-diag)">
+        <div class="tags"><span class="tag">Documento</span><span class="tag force">Diagnóstico</span></div>
+        <h3>Regras / prompt do Assistente</h3>
+        <p class="sum">A lógica de negócio do agente — e onde ela contorna o catálogo de forma frágil em vez de consumi-lo.</p>
+        <ul>
+          <li>Nível→linha como lista <b>hardcoded</b> de ~300 modelos…</li>
+          <li>…apesar de o catálogo ter o atributo "nível" <b>90%</b> preenchido</li>
+          <li>Regras citam atributos vazios (amortecimento) → não executam</li>
+        </ul>
+        <div class="foot"><span class="src">arquivo · doc de regras v1.0.2</span><span class="go none">interno</span></div>
+      </article>
+
+      <article class="card" data-force="forte" style="--accent:var(--c-forte)">
+        <div class="tags"><span class="tag">PDF · Simbios</span><span class="tag force">Forte</span></div>
+        <h3>Diagnóstico de enriquecimento (POC chuteiras)</h3>
+        <p class="sum">Terceiro rodando POC. Prova que a "fábrica" funciona: dá para encher o dado em escala e padronizar.</p>
+        <ul>
+          <li><b>432</b> chuteiras · <b>58%</b> de completude média no ponto de partida</li>
+          <li>7 etapas · <b>17</b> fontes externas · 738 nomes → 133 canônicos</li>
+          <li>Pós: USP <b>0→95%</b>, tecnologia produto <b>33→97%</b></li>
+        </ul>
+        <div class="foot"><span class="src">arquivo · deck Simbios v01</span><span class="go none">interno</span></div>
+      </article>
+
+      <article class="card" data-force="diagnostico" style="--accent:var(--c-diag)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Diagnóstico</span></div>
+        <h3>Enriquecimento Corrida &amp; Futebol (atributos)</h3>
+        <p class="sum">Quais atributos enriquecer por grupo (Calçados, Vestuário, Acessórios) e o racional de priorização.</p>
+        <ul>
+          <li>Atacando 2 modalidades cobre <b>~50%</b> do catálogo</li>
+          <li>Campos por grupo: solado, trava, entressola, terreno, perfil…</li>
+          <li>Plano de quebrar o texto vendedor em pares chave-valor</li>
+        </ul>
+        <div class="foot"><span class="src">TAL · pág. 985628703</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/TAL/pages/985628703">abrir →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- GROUP C -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Voz do cliente &amp; Design de Catálogo — a demanda</h2></div>
+    <p class="sec-desc">Pesquisa qualitativa, entrevistas e benchmarks que mostram o que o cliente espera do conteúdo — e onde a falta dele vira atrito caro (devolução).</p>
+    <div class="grid">
+
+      <article class="card" data-force="qualitativo" style="--accent:var(--c-qual)">
+        <div class="tags"><span class="tag">PPTX · Discovery</span><span class="tag force">Voz do cliente</span></div>
+        <h3>Discovery Enriquecimento (Nível 3)</h3>
+        <p class="sum">O que o cliente espera de descrição, foto e avaliação em chuteiras e camisas. Base para o Score de Qualidade de Conteúdo.</p>
+        <ul>
+          <li>Descrição boa: <b>+71%</b> na decisão; ruim: <b>−56%</b> de abandono (1WorldSync)</li>
+          <li>Info de catálogo = <b>65%+</b> das devoluções</li>
+          <li>Vurdere: <b>540</b> dúvidas de chuteira categorizadas</li>
+        </ul>
+        <div class="foot"><span class="src">arquivo · checkpoint 16/01</span><span class="go none">interno</span></div>
+      </article>
+
+      <article class="card" data-force="atencao" style="--accent:var(--c-atencao)">
+        <div class="tags"><span class="tag">PPTX · Discovery</span><span class="tag force">Atenção</span></div>
+        <h3>Discovery Tamanho</h3>
+        <p class="sum">O maior ofensor de devolução — e a evidência mais dura: intervenções de informação testadas falharam nos testes.</p>
+        <ul>
+          <li>Tamanho/ajuste = <b>47–63%</b> das devoluções · Nike <b>R$14M</b> / 0,74% ROB</li>
+          <li>Sizebay <b>piorou</b> conversão e devolução</li>
+          <li>Dica de tamanho: sem efeito; no app <b>aumentou</b> devolução (p=0,004)</li>
+        </ul>
+        <div class="foot"><span class="src">arquivo · checkpoint 11/02</span><span class="go none">interno</span></div>
+      </article>
+
+      <article class="card" data-force="qualitativo" style="--accent:var(--c-qual)">
+        <div class="tags"><span class="tag">Transcrição</span><span class="tag force">Voz do cliente</span></div>
+        <h3>Checkpoint Nível 3 + Tamanho</h3>
+        <p class="sum">Sessão de trabalho que define a régua de maturidade do conteúdo e a dependência de outros times.</p>
+        <ul>
+          <li>Níveis: 1 (existir) · 2 (normalizar) · 3 (decidir a compra)</li>
+          <li>Nível 2 = autonomia; Nível 3 depende de Busca/App para destaque</li>
+          <li>Enriquecimento "escondido" na ficha técnica não converte</li>
+        </ul>
+        <div class="foot"><span class="src">arquivo · transcript 05/03</span><span class="go none">interno</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- GROUP D -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Conteúdo × performance — o teste</h2></div>
+    <p class="sec-desc">As tentativas de provar estatisticamente a relação conteúdo → resultado. Importantes justamente por moderarem a tese: o efeito existe, mas é condicional e confundido.</p>
+    <div class="grid">
+
+      <article class="card" data-force="atencao" style="--accent:var(--c-atencao)">
+        <div class="tags"><span class="tag">Análise própria</span><span class="tag force">Atenção</span></div>
+        <h3>Correlação conteúdo × funil (50k pares)</h3>
+        <p class="sum">Reanálise controlando preço, tipo e exposição. Conclusão: relação fraca e confundida — não sustenta "enriquecer = converter".</p>
+        <ul>
+          <li>Só <b>presença</b> de HTML/vídeo dá sinal (~<b>0,20</b>); riqueza ≈ <b>0</b></li>
+          <li>Confundidor preço: caro tem +conteúdo e −conversão</li>
+          <li>Conversão esparsa: mediana <b>0</b> em tênis/chuteira</li>
+        </ul>
+        <div class="foot"><span class="src">análise · base de deltas</span><span class="go none">interno</span></div>
+      </article>
+
+      <article class="card" data-force="atencao" style="--accent:var(--c-atencao)">
+        <div class="tags"><span class="tag">Documento</span><span class="tag force">Atenção</span></div>
+        <h3>Contexto e Premissa (v1 — WIP)</h3>
+        <p class="sum">A conclusão apresentada no passado. Direcionalmente certa, mas a manchete precisava de calibragem.</p>
+        <ul>
+          <li><b>9.629</b> modelos · comparações 1P×3P e 3P×3P</li>
+          <li>Nuance: atributo pesa mais sob <b>assimetria</b> de catálogo</li>
+          <li>Qualidade/clareza &gt; volume; em base homogênea o efeito cai</li>
+        </ul>
+        <div class="foot"><span class="src">arquivo · docx</span><span class="go none">interno</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- GROUP E -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Estratégia &amp; execução — a captura</h2></div>
+    <p class="sec-desc">Como o diagnóstico vira plano: as duas frentes, o plano operacional por cluster e a entrada de catálogo no backlog da Oferta Ideal.</p>
+    <div class="grid">
+
+      <article class="card" data-force="execucao" style="--accent:var(--c-exec)">
+        <div class="tags"><span class="tag">PDF · Deck</span><span class="tag force">Execução</span></div>
+        <h3>Plano Estratégico de Catálogo (Evoluções 2026)</h3>
+        <p class="sum">A narrativa em duas frentes: liberar estoque para venda e capturar receita com conteúdo relevante.</p>
+        <ul>
+          <li>Frente 1: Disponibilidade Digital (~10% do estoque travado)</li>
+          <li>Frente 2: Enriquecimento por relevância</li>
+          <li>⚠ número R$140M está <b>desatualizado</b> — usar R$188M/R$18,8M</li>
+        </ul>
+        <div class="foot"><span class="src">arquivo · deck abr/26</span><span class="go none">interno</span></div>
+      </article>
+
+      <article class="card" data-force="execucao" style="--accent:var(--c-exec)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Execução</span></div>
+        <h3>Fábrica de Conteúdo — Q2/Q3 2026</h3>
+        <p class="sum">O plano operacional: enriquecer os 20 clusters de maior receita, por ondas, com medição e fronteiras claras.</p>
+        <ul>
+          <li>Teto <b>~R$188M/ano</b> · meta <b>~R$18,8M/ano</b> (validável por teste)</li>
+          <li>5 ondas; <b>Onda 2</b> (Corrida+Casual Tênis) é a leitura âncora</li>
+          <li>Fronteira <b>Catálogo×Busca</b>: catálogo entrega, Busca indexa</li>
+        </ul>
+        <div class="foot"><span class="src">Catlogo1 · pág. 1179156658</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/Catlogo1/pages/1179156658">abrir →</a></div>
+      </article>
+
+      <article class="card" data-force="execucao" style="--accent:var(--c-exec)">
+        <div class="tags"><span class="tag">Confluence</span><span class="tag force">Execução</span></div>
+        <h3>Backlog Oferta Ideal + entrada de Catálogo</h3>
+        <p class="sum">Onde catálogo entra como critério ao lado de frete, preço e mix — com o Assistente como instrumento de diagnóstico.</p>
+        <ul>
+          <li>3 análises propostas: completude · encontrabilidade · devolução</li>
+          <li>Cada uma com pergunta analítica, decisão e candidato a KR</li>
+          <li>Mesmo formato das análises de frete/preço/mix já concluídas</li>
+        </ul>
+        <div class="foot"><span class="src">ADIDE · pág. 1181253652</span><a class="go" target="_blank" rel="noopener" href="https://grupo-sbf.atlassian.net/wiki/spaces/ADIDE/pages/1181253652">abrir →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <p style="max-width:74ch"><b>Como ler este mapa.</b> Os cards verdes (Forte) são evidência que aguenta peso de liderança; os azuis (Diagnóstico) mapeiam a lacuna; os ocres (Voz do cliente) são qualitativos; os vermelhos (Atenção) <i>moderam</i> a tese — leia-os antes de prometer resultado; os verde-oliva (Execução) são plano. A tese só fecha quando lida em conjunto: <b>o problema é real e caro, a oportunidade está dimensionada, e a captura é condicional — provada onda a onda por teste, não assumida.</b></p>
+    <p style="margin-top:18px;font:500 12px/1.5 'Spline Sans Mono',monospace">Documento de trabalho · Gestão de Catálogo × Oferta Ideal · grupo-sbf · 26/mai/2026</p>
+  </footer>
+
+</main>
+
+<script>
+  // Filter cards by strength
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.card');
+  const sections = document.querySelectorAll('section');
+  chips.forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      chips.forEach(c=>c.setAttribute('aria-pressed', c===chip ? 'true':'false'));
+      const f = chip.dataset.f;
+      cards.forEach(card=>{
+        const show = (f==='all') || (card.dataset.force===f);
+        card.classList.toggle('hidden', !show);
+      });
+      // hide empty sections
+      sections.forEach(sec=>{
+        const visible = sec.querySelectorAll('.card:not(.hidden)').length;
+        sec.classList.toggle('hidden', visible===0);
+      });
+    });
+  });
+  // Stagger the load animation
+  cards.forEach((card,i)=>{ card.style.animationDelay = (Math.min(i,12)*55)+'ms'; });
+</script>
+
+</body>
+</html>
